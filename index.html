@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Am Sorry ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#232526,#414345);
+  color:white;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* Glass Card */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  margin:auto;
+  margin-top:12vh;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  animation:fade 1s;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  margin-top:15px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 15px #ff4d6d;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* broken heart */
+.broken{
+  font-size:60px;
+  animation:shake 1s infinite;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  50%{transform:translateX(8px);}
+}
+
+/* repaired heart */
+.repair{
+  font-size:60px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+/* typing effect */
+.typing{
+  text-align:left;
+  white-space:pre-line;
+  overflow:hidden;
+  border-right:3px solid white;
+  width:0;
+  animation:typing 4s steps(40,end) forwards;
+}
+
+@keyframes typing{
+  from{width:0;}
+  to{width:100%;}
+}
+
+/* heart burst */
+.burst{
+  font-size:50px;
+  animation:burst 1s forwards;
+}
+
+@keyframes burst{
+  0%{transform:scale(0);}
+  100%{transform:scale(2);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+const app=document.getElementById("app");
+
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},800);
+
+/* Page 1 */
+function page1(){
+  app.innerHTML=`
+  <div class="card">
+    <h2>I Am Really Sorry ❤️</h2>
+    <div class="broken">💔</div>
+    <p>
+    I know I hurt you with my words,<br>
+    and I hate myself for making you sad.
+    </p>
+    <button onclick="page2()">Next →</button>
+  </div>`;
+}
+
+/* Page 2 */
+function page2(){
+  app.innerHTML=`
+  <div class="card">
+    <h2>Tum Mere Liye Kya Ho ❤️</h2>
+    <p>
+    Gusse me bola tha, dil se kabhi nahi.<br><br>
+    Tumse ladna bhi tumhe khone ke darr se hota hai.<br><br>
+    Tum meri aadat nahi, meri zarurat ho.
+    </p>
+    <button onclick="page3()">Next →</button>
+  </div>`;
+}
+
+/* Page 3 */
+function page3(){
+  app.innerHTML=`
+  <div class="card">
+    <h2>Can I Fix This? ❤️</h2>
+    <div class="repair">❤️</div>
+    <p>
+    If I could take back my words,<br>
+    I would do it in a heartbeat.<br><br>
+    Please give me a chance to make things right.
+    </p>
+    <button onclick="forgive()">Forgive Me ❤️</button>
+  </div>`;
+}
+
+/* Forgive animation */
+function forgive(){
+  app.innerHTML=`
+  <div class="card">
+    <div class="burst">❤️</div>
+    <h2>Thank You For Giving Me A Chance ❤️</h2>
+    <button onclick="finalLetter()">Read My Heart →</button>
+  </div>`;
+}
+
+/* Final Letter */
+function finalLetter(){
+  app.innerHTML=`
+  <div class="card typing">
+I am sorry for the pain I caused.
+
+You deserve soft words,
+not harsh ones.
+You deserve love,
+not tears.
+
+Tum meri life ka sabse
+pyara hissa ho.
+
+Main perfect nahi hoon,
+par tumhare liye better banna chahta hoon.
+
+Please kabhi mujhe chhod kar mat jaana.
+
+I love you ❤️
+  </div>`;
+}
+
+page1();
+</script>
+
+</body>
+</html>
